@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>CCW Comment Manager</title>
+    <style>
+      body { width: 350px; padding: 15px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f5f5f5; color: #333; }
+      h1 { font-size: 18px; margin: 0 0 15px; color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 8px; }
+      
+      .control-panel {
+        background: white;
+        padding: 10px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        margin-bottom: 15px;
+      }
+      
+      input[type="text"] {
+        width: 100%;
+        padding: 8px 10px;
+        box-sizing: border-box;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        margin-bottom: 5px;
+        font-size: 14px;
+      }
+      
+      input[type="text"]:focus {
+        border-color: #3498db;
+        outline: none;
+      }
+
+      .quick-input-group {
+        display: flex;
+        gap: 5px;
+        margin-bottom: 10px;
+        flex-wrap: wrap;
+      }
+
+      .quick-btn {
+        flex: 1;
+        padding: 4px 8px;
+        background-color: #ecf0f1;
+        color: #7f8c8d;
+        border: 1px solid #bdc3c7;
+        border-radius: 4px;
+        font-size: 11px;
+        cursor: pointer;
+        transition: all 0.2s;
+        white-space: nowrap;
+        text-align: center;
+      }
+
+      .quick-btn:hover {
+        background-color: #bdc3c7;
+        color: #2c3e50;
+      }
+
+      .btn-group {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 15px;
+      }
+
+      .auto-load-panel {
+        background: white;
+        padding: 10px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        margin-bottom: 15px;
+      }
+
+      .auto-load-title {
+        font-size: 14px;
+        font-weight: bold;
+        color: #2c3e50;
+        margin-bottom: 8px;
+      }
+
+      .date-input-group {
+        display: flex;
+        gap: 10px;
+      }
+
+      input[type="date"] {
+        flex: 2;
+        padding: 6px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-family: inherit;
+      }
+
+      #autoLoadBtn {
+        flex: 1;
+        background-color: #9b59b6;
+      }
+      #autoLoadBtn:hover {
+        background-color: #8e44ad;
+      }
+      
+      #autoLoadBtn:disabled {
+        background-color: #bdc3c7;
+        cursor: not-allowed;
+      }
+
+      button {
+        flex: 1;
+        padding: 8px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 13px;
+        transition: background-color 0.2s;
+        color: white;
+      }
+
+      #batchSelectBtn {
+        background-color: #3498db;
+      }
+      #batchSelectBtn:hover {
+        background-color: #2980b9;
+      }
+
+      #batchDeselectBtn {
+        background-color: #e74c3c;
+      }
+      #batchDeselectBtn:hover {
+        background-color: #c0392b;
+      }
+
+      #resultList {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        max-height: 350px;
+        overflow-y: auto;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        margin-bottom: 15px;
+      }
+
+      .comment-item {
+        padding: 10px;
+        border-bottom: 1px solid #eee;
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        transition: background-color 0.2s;
+      }
+
+      .comment-item:last-child {
+        border-bottom: none;
+      }
+
+      .comment-item:hover {
+        background-color: #f8f9fa;
+      }
+
+      .comment-item.active {
+        background-color: #e8f4fd;
+        border-left: 3px solid #3498db;
+      }
+
+      .comment-checkbox {
+        margin-top: 4px;
+        cursor: pointer;
+      }
+
+      .comment-content {
+        flex: 1;
+        cursor: pointer;
+        overflow: hidden;
+      }
+
+      .comment-author {
+        font-weight: bold;
+        font-size: 13px;
+        color: #2c3e50;
+        margin-bottom: 4px;
+      }
+
+      .comment-text {
+        font-size: 12px;
+        color: #7f8c8d;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .no-results {
+        padding: 20px;
+        text-align: center;
+        color: #95a5a6;
+        font-size: 14px;
+      }
+      
+      .badge {
+        display: inline-block;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: bold;
+        color: white;
+        margin-right: 5px;
+        vertical-align: middle;
+      }
+
+      .badge.recommend {
+        background-color: #e67e22; /* Orange */
+      }
+
+      .badge.bug {
+        background-color: #e74c3c; /* Red */
+      }
+
+      .badge.suggestion {
+        background-color: #27ae60; /* Green */
+      }
+      
+      /* Scrollbar styling */
+      #resultList::-webkit-scrollbar {
+        width: 6px;
+      }
+      #resultList::-webkit-scrollbar-track {
+        background: #f1f1f1;
+      }
+      #resultList::-webkit-scrollbar-thumb {
+        background: #ccc;
+        border-radius: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>CCW 评论管理</h1>
+    
+    <div class="control-panel">
+      <input type="text" id="searchInput" placeholder="搜索发送人或消息内容...">
+      
+      <div class="quick-input-group">
+        <div class="quick-btn" data-text="特别推荐">特别推荐</div>
+        <div class="quick-btn" data-text="BUG反馈">BUG反馈</div>
+        <div class="quick-btn" data-text="游戏建议">游戏建议</div>
+      </div>
+
+      <div class="btn-group">
+        <button id="batchSelectBtn">批量选择</button>
+        <button id="batchDeselectBtn">批量取消</button>
+      </div>
+    </div>
+
+    <ul id="resultList">
+      <li class="no-results">请输入关键词搜索评论</li>
+    </ul>
+
+    <div class="auto-load-panel">
+      <div class="auto-load-title">自动加载历史评论至</div>
+      <div class="date-input-group">
+        <input type="date" id="targetDateInput" title="选择截止日期">
+        <button id="autoLoadBtn">加载</button>
+      </div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

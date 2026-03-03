@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "共创世界评论管理",
+  "version": "1.0",
+  "description": "批量管理共创世界上的评论",
+  "icons": {
+    "256": "ccw-logo.png"
+  },
+  "permissions": [
+    "debugger",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "*://*.ccw.site/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.ccw.site/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
